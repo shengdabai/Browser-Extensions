@@ -8,7 +8,7 @@ Split a book into chapter files before adding it to NotebookLM, or add tone-mark
 | --- | --- | --- |
 | [`book-splitter-extension`](book-splitter-extension/README.md) | Choose how to detect chapters and export TXT, Markdown, or HTML. | Open the extension popup, pick a small text-based PDF or EPUB, select an export format, split, then download the chapters. |
 | [`notebooklm-chapter-splitter`](notebooklm-chapter-splitter/README.md) | Prepare plain-text chapter files to add to NotebookLM yourself. | Open the extension popup, pick a small text-based PDF or EPUB, split it, then download the chapter files. |
-| [`pinyin-extension`](pinyin-extension/README.md) | Add pinyin to Chinese you type into a supported text field. | Refresh an ordinary web page with a text field. Type `你好` with a Chinese input method and confirm that tone-marked pinyin appears. Leave translation off for this check. |
+| [`pinyin-extension`](pinyin-extension/README.md) | Add pinyin to Chinese you type into a supported text field. | Refresh a web page with a multiline text field (`textarea`). Type `你好` in that field with a Chinese input method and confirm that tone-marked pinyin appears. Leave translation off for this check. |
 
 The extension guides above show the Chinese control labels. For scanned PDFs, run OCR before splitting. If a MOBI file does not parse, convert it to EPUB or PDF first.
 
@@ -22,7 +22,7 @@ The splitters read files selected in their popups and create downloads. They do 
 
 ## Pinyin and translation privacy
 
-Pinyin runs locally. The extension requests broad site access to find supported input fields. Remote translation is off by default. If you enable English translation in the popup for the current site, eligible Chinese text typed there can be sent to Google Translate (`translate.googleapis.com`). Turn it off in the same popup. Do not enable translation where you type confidential or personal information.
+Pinyin runs locally. The extension requests broad site access to find supported input fields. Remote translation is off by default. If you enable English translation in the popup for the current site, a typed or pasted segment containing Chinese can be sent in full to Google Translate (`translate.googleapis.com`), including any English text or numbers in that segment. Turn it off in the same popup. Do not enable translation where you type confidential or personal information.
 
 ## Verify changes
 
@@ -32,6 +32,8 @@ CI uses Node.js 22. Run from the repository root:
 node --test tests/*.test.js
 ```
 
-The tests use synthetic text and mock the PDF reader, popup DOM, download API, and translation transport. They check chapter detection, export behavior, file-selection races, download request errors, and translation consent without opening a browser or calling remote APIs. For browser verification, load each extension, try the steps above, and check that the expected files actually appear in Downloads. The mock tests do not verify installation or completed downloads.
+The tests use synthetic text and mock the PDF reader, popup DOM, download API, and translation transport. They check chapter detection, export behavior, file-selection races, download request errors, and translation consent without opening a browser or calling remote APIs. The mock tests do not verify installation or completed downloads.
+
+Before releasing, load the extensions in Chrome or Edge. For each splitter, try both a small text-based PDF and an EPUB, and check that the chapter files appear in Downloads. Switch files while parsing and confirm that results from the old file do not replace the new selection. Try an invalid file and verify that the popup shows a failure message. For the pinyin extension, repeat the text-field check above with translation off.
 
 [MIT License](LICENSE) · [Reporting security issues](SECURITY.md)
